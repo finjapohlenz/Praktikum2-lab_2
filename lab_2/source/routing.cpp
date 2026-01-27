@@ -62,6 +62,55 @@ std::vector<Node*> sequential_greedy_path_search(Node* const source_ptr, Node* c
 
 
 std::vector<Node*> parallel_greedy_path_search(DiGraph const &D, Node* const source_ptr, Node* const target_ptr){
-    std::vector<Node*> path;
-    return path;
+      std::vector<Node*> path;
+
+  int j = 0;
+#pragma omp parallel for
+  for (int i = 0; i < target_ptr->get_id(); i++) {
+
+      int j = i + 1;
+
+      if (D.get_node_by_id(i) == D.get_node_by_id(j)) {
+
+
+          path.push_back(D.get_node_by_id(j));
+          source_ptr->lck = D.get_node_by_id(j)->lck;
+          source_ptr->get_out_edges().at(j)->plot_color = "orange";
+          target_ptr->tmp_shortest_path_from_source = path;
+
+      }
+
+      if (euclidean_distance(source_ptr->get_out_edges().at(i)->x_pos, source_ptr->get_out_edges().at(i)->y_pos, target_ptr->x_pos, target_ptr->y_pos) >
+          euclidean_distance(source_ptr->get_out_edges().at(j)->x_pos, source_ptr->get_out_edges().at(j)->y_pos, target_ptr->x_pos, target_ptr->y_pos)) {
+      }
+      path.push_back(D.get_node_by_id(j));
+      source_ptr->lck = D.get_node_by_id(j)->lck;
+      source_ptr->get_out_edges().at(j)->plot_color = "orange";
+      target_ptr->tmp_shortest_path_from_source = path;
+
+
+      if (D.get_node_by_id(j - 2)< D.get_node_by_id(j-1))
+      {
+
+          path.push_back(D.get_node_by_id(j-2));
+          source_ptr->lck = D.get_node_by_id(j-2)->lck;
+          source_ptr->get_out_edges().at(j-2)->plot_color = "orange";
+          target_ptr->tmp_shortest_path_from_source = path;
+          sequential_greedy_path_search(source_ptr, target_ptr, "orange", path);
+      }
+
+
+
+
+
+
+      path.push_back(D.get_node_by_id(i));
+      source_ptr->lck = D.get_node_by_id(i)->lck;
+      source_ptr->get_out_edges().at(i)->plot_color = "orange";
+      target_ptr->tmp_shortest_path_from_source = path;
+
+
+  }
+
+  return path;
 }
