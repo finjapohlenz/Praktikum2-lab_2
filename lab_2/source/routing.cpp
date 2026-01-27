@@ -13,7 +13,49 @@
 
 
 std::vector<Node*> sequential_greedy_path_search(Node* const source_ptr, Node* const target_ptr, std::string marking_color, std::vector<Node*> path_prefix){
+    std::vector<Node*> sequential_greedy_path_search(Node* const source_ptr, Node* const target_ptr, std::string marking_color, std::vector<Node*> path_prefix){
     std::vector<Node*> dummy;
+    
+    for (int i = 0; i < target_ptr->get_id(); i++) {
+        if (source_ptr->get_id() == target_ptr->get_id()) {
+            path_prefix.push_back(source_ptr);
+            dummy = path_prefix;
+        }
+
+
+
+        if (euclidean_distance(source_ptr->get_out_edges().at(i)->x_pos, source_ptr->get_out_edges().at(i)->y_pos, target_ptr->x_pos, target_ptr->y_pos)> 
+            euclidean_distance(source_ptr->get_out_edges().at(i+1)->x_pos, source_ptr->get_out_edges().at(i+1)->y_pos, target_ptr->x_pos, target_ptr->y_pos)) {
+            path_prefix.push_back(source_ptr->get_out_edges().at(i+1));
+            target_ptr->tmp_shortest_path_from_source = path_prefix;
+            source_ptr->lck = source_ptr->get_out_edges().at(i+1)->lck;
+            marking_color = "red";
+            source_ptr->get_out_edges().at(i+1)->plot_color = marking_color;
+            dummy = path_prefix;
+            
+
+        }
+        else
+        {
+            path_prefix.push_back(0);
+            dummy = path_prefix;
+            return dummy;
+        }
+
+
+       
+
+        path_prefix.push_back(source_ptr->get_out_edges().at(i));
+        target_ptr->tmp_shortest_path_from_source = path_prefix;
+        source_ptr->lck = source_ptr->get_out_edges().at(i)->lck;
+        marking_color = "red";
+        source_ptr->get_out_edges().at(i)->plot_color = marking_color;
+        dummy = path_prefix;
+       
+    }
+
+    
+    
     return dummy;
 }
 
