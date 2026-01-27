@@ -1,8 +1,6 @@
 #include "metrics.h"
 #include <omp.h>
 
-
-
 [[nodiscard]] double euclidean_distance(const Node* const A , const Node* const B) {
     return euclidean_distance(A->x_pos, A->y_pos, B->x_pos, B->y_pos);
 }
@@ -15,9 +13,7 @@
     const double dx = A_pos_x - B_pos_x;
     const double dy = A_pos_y - B_pos_y;
     return sqrt(dx*dx + dy*dy);
-    return 0.0;
 }
-
 
 [[nodiscard]] double get_total_edge_length(const std::vector<Node*>& nodes){
     double total = 0.0;
@@ -28,7 +24,8 @@
         }
     }
 
-    return total;}
+    return total;
+}
 
 [[nodiscard]] double openmp_get_total_edge_length(const std::vector<Node*>& nodes){
     double total = 0.0;
