@@ -20,8 +20,15 @@
 
 
 [[nodiscard]] double get_total_edge_length(const std::vector<Node*>& nodes){
-    return 0.0;
-}
+    double total = 0.0;
+
+    for(const Node* n : nodes){
+        for(const Node* tgt : n->out_edges){
+            total += euclidean_distance(n, tgt);
+        }
+    }
+
+    return total;}
 
 [[nodiscard]] double openmp_get_total_edge_length(const std::vector<Node*>& nodes){
     return 0.0;
