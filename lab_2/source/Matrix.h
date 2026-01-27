@@ -116,13 +116,37 @@ template <typename T> class Matrix {
         }
 
         [[nodiscard]] Matrix<T> openmp_add(const Matrix<T>& other){
-            Matrix<T> res(1, 1);
+            if((columns != other.get_columns()) || (rows != other.get_rows())){
+        throw std::invalid_argument("Matrix dimensions not suitable for + operator!");
+            }
+            Matrix<T> res(rows, columns);
+            const std::int64_t total =
+            static_cast<std::int64_t>(rows) * static_cast<std::int64_t>(columns);
+            #pragma omp parallel for
+            for(std::int64_t idx = 0; idx < total; ++idx){
+                res.contents[idx] = contents[idx] + other.contents[idx];
+            }
             return res;
         }
 
         [[nodiscard]] Matrix<T> openmp_multiply(const Matrix<T>& other){
-            Matrix<T> res(1, 1);
-            return res;
+            if(columns != other.get_rows()){
+                throw std::invalid_argument("Matrix dimensions not suitable for * operator!");
+            }
+            const std::int32_t out_cols = other.get_columns();
+            Matrix<T> res(rows, out_cols);
+            #pragma omp parallel for
+            for(std::int32_t i = 0; i < rows; ++i){
+                for(std::int32_t j = 0; j < out_cols; ++j){
+                T cell_value = 0;
+                for(std::int32_t k = 0; k < columns; ++k){
+                cell_value += contents[i*columns + k] * other.contents[k*other.columns + j];
+            }
+            res.contents[i*res.columns + j] = cell_value;
+          }
+        }
+
+         return res;
         }
 
         /* Do not change the code below here */
